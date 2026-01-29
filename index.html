@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bright Freshman Tutorial</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='30' r='15' fill='%23FFD700'/><rect x='35' y='45' width='30' height='40' rx='3' fill='%234A90E2'/><path d='M25 40 L35 35 L45 40 L35 45 Z' fill='%238B4513'/></svg>">
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body>
+    <!-- Login Screen -->
+    <div id="loginScreen" class="screen">
+        <div class="login-container">
+            <div class="login-card">
+                <div class="login-header">
+                    <div class="logo-container">
+                        <div class="logo-icon">
+                            <svg viewBox="0 0 100 100" class="logo-svg">
+                                <!-- Sun/Brightness element -->
+                                <circle cx="50" cy="30" r="15" fill="#FFD700" opacity="0.9"/>
+                                <path d="M50 10 L52 20 L50 15 L48 20 Z" fill="#FFD700"/>
+                                <path d="M70 30 L80 32 L75 30 L80 28 Z" fill="#FFD700"/>
+                                <path d="M70 50 L80 48 L75 50 L80 52 Z" fill="#FFD700"/>
+                                <path d="M50 70 L48 80 L50 75 L52 80 Z" fill="#FFD700"/>
+                                <path d="M30 50 L20 48 L25 50 L20 52 Z" fill="#FFD700"/>
+                                <path d="M30 30 L20 32 L25 30 L20 28 Z" fill="#FFD700"/>
+                                <path d="M30 70 L20 68 L25 70 L20 72 Z" fill="#FFD700"/>
+                                <path d="M70 70 L80 68 L75 70 L80 72 Z" fill="#FFD700"/>
+                                
+                                <!-- Book/Education element -->
+                                <rect x="35" y="45" width="30" height="40" rx="3" fill="#4A90E2"/>
+                                <rect x="37" y="47" width="26" height="36" rx="2" fill="#FFFFFF"/>
+                                <line x1="40" y1="55" x2="60" y2="55" stroke="#4A90E2" stroke-width="2"/>
+                                <line x1="40" y1="60" x2="55" y2="60" stroke="#4A90E2" stroke-width="2"/>
+                                <line x1="40" y1="65" x2="58" y2="65" stroke="#4A90E2" stroke-width="2"/>
+                                <line x1="40" y1="70" x2="52" y2="70" stroke="#4A90E2" stroke-width="2"/>
+                                
+                                <!-- Graduation cap element -->
+                                <path d="M25 40 L35 35 L45 40 L35 45 Z" fill="#8B4513"/>
+                                <rect x="30" y="40" width="10" height="8" fill="#8B4513"/>
+                                <circle cx="50" cy="48" r="2" fill="#FFD700"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <h1>Bright Freshman Tutorial</h1>
+                    <p>Admin Access</p>
+                </div>
+                <form id="loginForm" class="login-form">
+                    <div class="input-group">
+                        <span class="input-icon">🔒</span>
+                        <input type="password" id="adminPassword" placeholder="Enter admin password" required>
+                    </div>
+                    <button type="submit" class="login-btn">
+                        <span class="btn-icon">🚀</span>
+                        Login
+                    </button>
+                </form>
+                <div id="loginError" class="error-message"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Dashboard -->
+    <div id="dashboardScreen" class="screen">
+        <header class="app-header">
+            <div class="header-content">
+                <div class="header-logo">
+                    <div class="logo-icon">
+                        <svg viewBox="0 0 100 100" class="logo-svg">
+                            <!-- Sun/Brightness element -->
+                            <circle cx="50" cy="30" r="15" fill="#FFD700" opacity="0.9"/>
+                            <path d="M50 10 L52 20 L50 15 L48 20 Z" fill="#FFD700"/>
+                            <path d="M70 30 L80 32 L75 30 L80 28 Z" fill="#FFD700"/>
+                            <path d="M70 50 L80 48 L75 50 L80 52 Z" fill="#FFD700"/>
+                            <path d="M50 70 L48 80 L50 75 L52 80 Z" fill="#FFD700"/>
+                            <path d="M30 50 L20 48 L25 50 L20 52 Z" fill="#FFD700"/>
+                            <path d="M30 30 L20 32 L25 30 L20 28 Z" fill="#FFD700"/>
+                            <path d="M30 70 L20 68 L25 70 L20 72 Z" fill="#FFD700"/>
+                            <path d="M70 70 L80 68 L75 70 L80 72 Z" fill="#FFD700"/>
+                            
+                            <!-- Book/Education element -->
+                            <rect x="35" y="45" width="30" height="40" rx="3" fill="#4A90E2"/>
+                            <rect x="37" y="47" width="26" height="36" rx="2" fill="#FFFFFF"/>
+                            <line x1="40" y1="55" x2="60" y2="55" stroke="#4A90E2" stroke-width="2"/>
+                            <line x1="40" y1="60" x2="55" y2="60" stroke="#4A90E2" stroke-width="2"/>
+                            <line x1="40" y1="65" x2="58" y2="65" stroke="#4A90E2" stroke-width="2"/>
+                            <line x1="40" y1="70" x2="52" y2="70" stroke="#4A90E2" stroke-width="2"/>
+                            
+                            <!-- Graduation cap element -->
+                            <path d="M25 40 L35 35 L45 40 L35 45 Z" fill="#8B4513"/>
+                            <rect x="30" y="40" width="10" height="8" fill="#8B4513"/>
+                            <circle cx="50" cy="48" r="2" fill="#FFD700"/>
+                        </svg>
+                    </div>
+                </div>
+                <h1>Bright Freshman Tutorial</h1>
+                <div class="header-actions">
+                    <button id="manageSubjectsBtn" class="btn-secondary desktop-only">
+                        <span class="btn-icon">📚</span>
+                        Manage Subjects
+                    </button>
+                    <button id="createCourseBtn" class="btn-primary">
+                        <span class="btn-icon">➕</span>
+                        <span class="desktop-only">New Course</span>
+                    </button>
+                    <button id="settingsBtn" class="btn-secondary desktop-only">
+                        <span class="btn-icon">⚙️</span>
+                    </button>
+                    <button id="logoutBtn" class="btn-secondary desktop-only">
+                        <span class="btn-icon">🚪</span>
+                    </button>
+                    
+                    <!-- Mobile Burger Menu -->
+                    <div class="mobile-menu">
+                        <button id="burgerMenuBtn" class="burger-menu-btn">
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                        </button>
+                        <div id="mobileMenu" class="mobile-menu-content">
+                            <button id="mobileManageSubjectsBtn" class="mobile-menu-item">
+                                <span class="menu-icon">📚</span>
+                                Manage Subjects
+                            </button>
+                            <button id="mobileSettingsBtn" class="mobile-menu-item">
+                                <span class="menu-icon">⚙️</span>
+                                Settings
+                            </button>
+                            <button id="mobileLogoutBtn" class="mobile-menu-item">
+                                <span class="menu-icon">🚪</span>
+                                Logout
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <div class="subjects-grid" id="subjectsGrid">
+                <!-- Subjects will be dynamically loaded here -->
+            </div>
+        </main>
+    </div>
+
+    <!-- Course Creation Screen -->
+    <div id="courseCreationScreen" class="screen">
+        <header class="app-header">
+            <div class="header-content">
+                <button id="backToDashboard" class="btn-back">
+                    <span class="btn-icon">⬅️</span>
+                    Back
+                </button>
+                <h1>Create New Course</h1>
+            </div>
+        </header>
+
+        <main class="course-editor-container">
+            <div class="editor-layout">
+                <div class="editor-panel">
+                    <div class="course-form">
+                        <div class="form-group">
+                            <label for="courseTitle">Course Title</label>
+                            <input type="text" id="courseTitle" placeholder="Enter course title">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="courseSubject">Subject</label>
+                            <select id="courseSubject">
+                                <option value="">Select Subject</option>
+                                <!-- Options will be populated dynamically -->
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="courseChapter">Chapter</label>
+                            <select id="courseChapter">
+                                <option value="">Select Chapter</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Course Content</label>
+                            <div class="rich-text-toolbar">
+                                <!-- Font Family -->
+                                <select class="toolbar-select" id="fontFamily">
+                                    <option value="">Font Family</option>
+                                    <option value="Arial, sans-serif">Arial</option>
+                                    <option value="Georgia, serif">Georgia</option>
+                                    <option value="Times New Roman, serif">Times New Roman</option>
+                                    <option value="Verdana, sans-serif">Verdana</option>
+                                    <option value="Helvetica, sans-serif">Helvetica</option>
+                                    <option value="Courier New, monospace">Courier New</option>
+                                </select>
+                                
+                                <!-- Font Size -->
+                                <select class="toolbar-select" id="fontSize">
+                                    <option value="">Size</option>
+                                    <option value="12px">12px</option>
+                                    <option value="14px">14px</option>
+                                    <option value="16px">16px</option>
+                                    <option value="18px">18px</option>
+                                    <option value="20px">20px</option>
+                                    <option value="24px">24px</option>
+                                    <option value="28px">28px</option>
+                                    <option value="32px">32px</option>
+                                </select>
+                                
+                                <div class="toolbar-divider"></div>
+                                
+                                <!-- Text Formatting -->
+                                <button type="button" class="toolbar-btn" data-command="bold" title="Bold">
+                                    <span class="toolbar-icon">B</span>
+                                </button>
+                                <button type="button" class="toolbar-btn" data-command="italic" title="Italic">
+                                    <span class="toolbar-icon">I</span>
+                                </button>
+                                <button type="button" class="toolbar-btn" data-command="underline" title="Underline">
+                                    <span class="toolbar-icon">U</span>
+                                </button>
+                                
+                                <div class="toolbar-divider"></div>
+                                
+                                <!-- Text Alignment -->
+                                <button type="button" class="toolbar-btn" data-command="justifyLeft" title="Align Left">
+                                    <span class="toolbar-icon">⬅️</span>
+                                </button>
+                                <button type="button" class="toolbar-btn" data-command="justifyCenter" title="Align Center">
+                                    <span class="toolbar-icon">↔️</span>
+                                </button>
+                                <button type="button" class="toolbar-btn" data-command="justifyRight" title="Align Right">
+                                    <span class="toolbar-icon">➡️</span>
+                                </button>
+                                <button type="button" class="toolbar-btn" data-command="justifyFull" title="Justify">
+                                    <span class="toolbar-icon">⬌</span>
+                                </button>
+                                
+                                <div class="toolbar-divider"></div>
+                                
+                                <!-- Lists and Media -->
+                                <button type="button" class="toolbar-btn" data-command="insertUnorderedList" title="Bullet List">
+                                    <span class="toolbar-icon">•</span>
+                                </button>
+                                <button type="button" class="toolbar-btn" data-command="insertOrderedList" title="Numbered List">
+                                    <span class="toolbar-icon">1.</span>
+                                </button>
+                                <button type="button" class="toolbar-btn" data-command="insertImage" title="Insert Image">
+                                    <span class="toolbar-icon">🖼️</span>
+                                </button>
+                                
+                                <div class="toolbar-divider"></div>
+                                
+                                <!-- Text Color -->
+                                <div class="color-picker-group">
+                                    <label for="textColor" class="color-label">Text:</label>
+                                    <input type="color" class="toolbar-color" id="textColor" title="Text Color" value="#000000">
+                                </div>
+                                
+                                <!-- Background Color -->
+                                <div class="color-picker-group">
+                                    <label for="backgroundColor" class="color-label">BG:</label>
+                                    <input type="color" class="toolbar-color" id="backgroundColor" title="Background Color" value="#ffffff">
+                                </div>
+                                
+                                <!-- Quick Color Presets -->
+                                <div class="color-presets">
+                                    <button type="button" class="color-preset" data-color="#000000" title="Black Text" style="background: #000000;"></button>
+                                    <button type="button" class="color-preset" data-color="#ffffff" title="White Text" style="background: #ffffff; border: 1px solid #ccc;"></button>
+                                    <button type="button" class="color-preset" data-color="#ff0000" title="Red Text" style="background: #ff0000;"></button>
+                                    <button type="button" class="color-preset" data-color="#00ff00" title="Green Text" style="background: #00ff00;"></button>
+                                    <button type="button" class="color-preset" data-color="#0000ff" title="Blue Text" style="background: #0000ff;"></button>
+                                    <button type="button" class="color-preset" data-color="#ffff00" title="Yellow Text" style="background: #ffff00;"></button>
+                                </div>
+                                
+                                <div class="toolbar-divider"></div>
+                                
+                                <!-- Remove Formatting -->
+                                <button type="button" class="toolbar-btn" id="removeFormatting" title="Remove Formatting">
+                                    <span class="toolbar-icon">🧹</span>
+                                </button>
+                                
+                                <div class="toolbar-divider"></div>
+                                
+                                <!-- Watermark Toggle -->
+                                <button type="button" class="toolbar-btn" id="watermarkToggle" title="Toggle Watermark Preview">
+                                    <span class="toolbar-icon">🏷️</span>
+                                </button>
+                            </div>
+                            <div id="courseContent" class="rich-text-editor" contenteditable="true" placeholder="Write your course content here..."></div>
+                        </div>
+
+                        <div class="form-actions">
+                            <button id="saveCourse" class="btn-primary">
+                                <span class="btn-icon">💾</span>
+                                Save Course
+                            </button>
+                            <button id="previewCourse" class="btn-secondary">
+                                <span class="btn-icon">👁️</span>
+                                Preview
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="preview-panel">
+                    <div class="preview-header">
+                        <h3>Preview</h3>
+                    </div>
+                    <div id="coursePreview" class="course-preview">
+                        <p class="preview-placeholder">Start writing to see preview...</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Settings Screen -->
+    <div id="settingsScreen" class="screen">
+        <header class="app-header">
+            <div class="header-content">
+                <button id="backToDashboardFromSettings" class="btn-back">
+                    <span class="btn-icon">⬅️</span>
+                    Back
+                </button>
+                <h1>Settings</h1>
+            </div>
+        </header>
+
+        <main class="settings-container">
+            <!-- Theme Switcher -->
+            <div class="theme-switcher">
+                <div class="theme-switcher-info">
+                    <h3>Theme Settings</h3>
+                    <p>Switch between dark and light themes</p>
+                </div>
+                <label class="switch" id="themeToggle">
+                    <input id="themeInput" type="checkbox" checked="darkTheme" />
+                    <div class="slider round">
+                        <div class="sun-moon">
+                            <svg id="moon-dot-1" class="moon-dot" viewBox="0 0 100 100">
+                                <circle cx="50" cy="50" r="50"></circle>
+                            </svg>
+                            <svg id="moon-dot-2" class="moon-dot" viewBox="0 0 100 100">
+                                <circle cx="50" cy="50" r="50"></circle>
+                            </svg>
+                            <svg id="moon-dot-3" class="moon-dot" viewBox="0 0 100 100">
+                                <circle cx="50" cy="50" r="50"></circle>
+                            </svg>
+                            <svg id="light-ray-1" class="light-ray" viewBox="0 0 100 100">
+                                <circle cx="50" cy="50" r="50"></circle>
+                            </svg>
+                            <svg id="light-ray-2" class="light-ray" viewBox="0 0 100 100">
+                                <circle cx="50" cy="50" r="50"></circle>
+                            </svg>
+                            <svg id="light-ray-3" class="light-ray" viewBox="0 0 100 100">
+                                <circle cx="50" cy="50" r="50"></circle>
+                            </svg>
+
+                            <svg id="cloud-1" class="cloud-dark" viewBox="0 0 100 100">
+                                <circle cx="50" cy="50" r="50"></circle>
+                            </svg>
+                            <svg id="cloud-2" class="cloud-dark" viewBox="0 0 100 100">
+                                <circle cx="50" cy="50" r="50"></circle>
+                            </svg>
+                            <svg id="cloud-3" class="cloud-dark" viewBox="0 0 100 100">
+                                <circle cx="50" cy="50" r="50"></circle>
+                            </svg>
+                            <svg id="cloud-4" class="cloud-light" viewBox="0 0 100 100">
+                                <circle cx="50" cy="50" r="50"></circle>
+                            </svg>
+                            <svg id="cloud-5" class="cloud-light" viewBox="0 0 100 100">
+                                <circle cx="50" cy="50" r="50"></circle>
+                            </svg>
+                            <svg id="cloud-6" class="cloud-light" viewBox="0 0 100 100">
+                                <circle cx="50" cy="50" r="50"></circle>
+                            </svg>
+                        </div>
+                        <div class="stars">
+                            <svg id="star-1" class="star" viewBox="0 0 20 20">
+                                <path
+                                    d="M 0 10 C 10 10,10 10 ,0 10 C 10 10 , 10 10 , 10 20 C 10 10 , 10 10 , 20 10 C 10 10 , 10 10 , 10 0 C 10 10,10 10 ,0 10 Z"
+                                ></path>
+                            </svg>
+                            <svg id="star-2" class="star" viewBox="0 0 20 20">
+                                <path
+                                    d="M 0 10 C 10 10,10 10 ,0 10 C 10 10 , 10 10 , 10 20 C 10 10 , 10 10 , 20 10 C 10 10 , 10 10 , 10 0 C 10 10,10 10 ,0 10 Z"
+                                ></path>
+                            </svg>
+                            <svg id="star-3" class="star" viewBox="0 0 20 20">
+                                <path
+                                    d="M 0 10 C 10 10,10 10 ,0 10 C 10 10 , 10 10 , 10 20 C 10 10 , 10 10 , 20 10 C 10 10 , 10 10 , 10 0 C 10 10,10 10 ,0 10 Z"
+                                ></path>
+                            </svg>
+                            <svg id="star-4" class="star" viewBox="0 0 20 20">
+                                <path
+                                    d="M 0 10 C 10 10,10 10 ,0 10 C 10 10 , 10 10 , 10 20 C 10 10 , 10 10 , 20 10 C 10 10 , 10 10 , 10 0 C 10 10,10 10 ,0 10 Z"
+                                ></path>
+                            </svg>
+                        </div>
+                    </div>
+                </label>
+            </div>
+            
+            <div class="settings-card">
+                <h2>Change Admin Password</h2>
+                <form id="changePasswordForm">
+                    <div class="form-group">
+                        <label for="currentPassword">Current Password</label>
+                        <input type="password" id="currentPassword" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="newPassword">New Password</label>
+                        <input type="password" id="newPassword" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="confirmPassword">Confirm New Password</label>
+                        <input type="password" id="confirmPassword" required>
+                    </div>
+                    <button type="submit" class="btn-primary">
+                        <span class="btn-icon">🔑</span>
+                        Change Password
+                    </button>
+                </form>
+                <div id="passwordError" class="error-message"></div>
+                <div id="passwordSuccess" class="success-message"></div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Chapters List Screen -->
+    <div id="chaptersListScreen" class="screen">
+        <header class="app-header">
+            <div class="header-content">
+                <button id="backToSubjects" class="btn-back">
+                    <span class="btn-icon">⬅️</span>
+                    Back
+                </button>
+                <h1 id="chaptersSubjectTitle">Chapters</h1>
+            </div>
+        </header>
+
+        <main class="chapters-container">
+            <div id="chaptersList" class="chapters-grid">
+                <!-- Chapters will be dynamically loaded here -->
+            </div>
+        </main>
+    </div>
+
+    <!-- Courses List Screen -->
+    <div id="coursesListScreen" class="screen">
+        <header class="app-header">
+            <div class="header-content">
+                <button id="backToChapters" class="btn-back">
+                    <span class="btn-icon">⬅️</span>
+                    Back
+                </button>
+                <h1 id="coursesChapterTitle">Courses</h1>
+            </div>
+        </header>
+
+        <main class="courses-container">
+            <div id="coursesList" class="courses-grid">
+                <!-- Courses will be dynamically loaded here -->
+            </div>
+        </main>
+    </div>
+
+    <!-- Student Loading Screen (What students see initially) -->
+    <div id="studentLoadingScreen" class="screen active">
+        <div class="loading-container">
+            <div class="loading-spinner">
+                <div class="spinner"></div>
+                <h2>Loading Course Content...</h2>
+                <p>Please wait while we prepare your course</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Student Section (Hidden - for background processing) -->
+    <div id="studentSection" class="screen" style="display: none;">
+        <div class="container">
+            <div class="header">
+                <h1>📚 Student Portal</h1>
+                <p>Enter your course link to access content</p>
+            </div>
+            
+            <div class="student-input-section">
+                <div class="input-group">
+                    <label for="courseLinkInput">Course Link:</label>
+                    <input 
+                        type="text" 
+                        id="courseLinkInput" 
+                        placeholder="Paste your course link here..."
+                        class="form-input"
+                    >
+                    <button id="viewCourseBtn" class="btn btn-primary">
+                        📖 View Course
+                    </button>
+                </div>
+                <div class="help-text">
+                    <p>💡 Paste the course link you received from your instructor</p>
+                </div>
+                <div class="admin-link">
+                    <button id="adminLoginLink" class="btn btn-secondary">
+                        🔐 Admin Login
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Student Course Reader Screen -->
+    <div id="studentCourseScreen" class="screen hidden">
+        <header class="student-header">
+            <div class="student-header-content">
+                <div class="course-info">
+                    <h1 id="studentCourseTitle">Course Title</h1>
+                    <div class="course-meta-student">
+                        <span id="studentCourseSubject"></span>
+                        <span id="studentCourseDate"></span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main class="student-course-content">
+            <div class="course-reader watermarked-container">
+                <div id="studentCourseContent" class="course-content">
+                    <!-- Course content will be loaded here -->
+                </div>
+            </div>
+        </main>
+
+        <!-- User Info Watermark -->
+        <div id="watermark" class="watermark">
+            <span id="userInfo">Telegram User</span>
+        </div>
+    </div>
+
+    <!-- Access Denied Screen -->
+    <div id="accessDeniedScreen" class="screen">
+        <div class="access-denied-container">
+            <div class="access-denied-card">
+                <div class="access-denied-icon">
+                    <span class="error-icon">🔒</span>
+                </div>
+                <h1>Access Denied</h1>
+                <p>You don't have permission to view this course.</p>
+                <div class="access-reasons">
+                    <div class="reason-item">
+                        <span class="reason-icon">👥</span>
+                        <span>You must be a member of Bright Class-A or Bright Class-B to access this content</span>
+                    </div>
+                    <div class="reason-item">
+                        <span class="reason-icon">🔗</span>
+                        <span>This course may have been deactivated by the admin</span>
+                    </div>
+                    <div class="reason-item">
+                        <span class="reason-icon">🔑</span>
+                        <span>Invalid or expired access link</span>
+                    </div>
+                </div>
+                <div class="access-actions">
+                    <button class="btn-primary" onclick="window.courseManager.contactAdmin()">
+                        <span class="btn-icon">📧</span>
+                        Contact Admin
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Screen -->
+    <div id="loadingScreen" class="screen">
+        <div class="loading-container">
+            <div class="loading-spinner">
+                <div class="spinner"></div>
+                <h2>Loading Course...</h2>
+                <p>Please wait while we verify your access</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Subject Management Modal -->
+    <div id="subjectModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="subjectModalTitle">Add New Subject</h3>
+                <button class="close-modal" id="closeSubjectModal">
+                    <span class="close-icon">✕</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="subjectForm">
+                    <div class="form-group">
+                        <label for="subjectName">Subject Name</label>
+                        <input type="text" id="subjectName" placeholder="e.g., Mathematics, English, Science" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="subjectDescription">Description</label>
+                        <textarea id="subjectDescription" placeholder="Brief description of the subject" rows="3"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="subjectIcon">Icon (Emoji)</label>
+                        <input type="text" id="subjectIcon" placeholder="e.g., 📚, 🧮, 🧪" required>
+                        <small>Use emoji icons (e.g., 📚, 🧮, 🧪, 📖, 🔬, 💻)</small>
+                    </div>
+                    <div class="form-group">
+                        <label for="subjectChapters">Number of Chapters</label>
+                        <select id="subjectChapters" required>
+                            <option value="">Select number of chapters</option>
+                            <option value="1">1 Chapter</option>
+                            <option value="2">2 Chapters</option>
+                            <option value="3">3 Chapters</option>
+                            <option value="4">4 Chapters</option>
+                            <option value="5">5 Chapters</option>
+                            <option value="6" selected>6 Chapters</option>
+                            <option value="7">7 Chapters</option>
+                            <option value="8">8 Chapters</option>
+                            <option value="9">9 Chapters</option>
+                            <option value="10">10 Chapters</option>
+                            <option value="12">12 Chapters</option>
+                            <option value="15">15 Chapters</option>
+                            <option value="20">20 Chapters</option>
+                        </select>
+                        <small>Choose how many chapters this subject will have</small>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn-secondary" id="cancelSubject">
+                            <span class="close-icon">✕</span>
+                            Cancel
+                        </button>
+                        <button type="submit" class="btn-primary" id="saveSubject">
+                            <span class="btn-icon">💾</span>
+                            Save Subject
+                        </button>
+                    </div>
+                </form>
+                <div id="subjectError" class="error-message"></div>
+                <div id="subjectSuccess" class="success-message"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="supabase.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
